@@ -6,6 +6,12 @@ include 'classes.php';
 $auth = new Auth();
 $admin = new Admin();
 
+$adminActions = array('add_election', 'update_election', 'delete_election', 'election_status', 'vote_status', 'add_category', 'update_category', 'delete_category', 'add_candidate', 'update_candidate', 'delete_candidate', 'user_type', 'download_report', 'delete_report');
+if (in_array($action, $adminActions, true) && (!isset($_SESSION['login_id']) || !isset($_SESSION['login_type']) || $_SESSION['login_type'] != 0)) {
+	echo json_encode(array('status' => 'error', 'message' => 'Unauthorized.'));
+	exit();
+}
+
 // ***** AUTHENTICATIONS OF USERS ******* //
 if ($action == 'register') {
 	$register = $auth->register();
